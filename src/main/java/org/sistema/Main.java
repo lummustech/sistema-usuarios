@@ -1,6 +1,8 @@
 package org.sistema;
 
+import org.sistema.model.TipoCartao;
 import org.sistema.model.Usuario;
+import org.sistema.services.CartaoService;
 import org.sistema.services.UsuarioService;
 
 public class Main {
@@ -41,5 +43,25 @@ public class Main {
 
         // FILTRAR POR USUARIOS MAIORES DE IDADE
         usuarioService.filtrarMaiorIdade();
+
+        //Em Main.java, criar cartões para alguns usuários já cadastrados (não necessariamente todos)
+        // e exibir o resultado no console.
+
+        //TESTES DE CADASTRO DE CARTÕES.
+
+        CartaoService cartaoService = new CartaoService();
+
+        System.out.println("\nTestes de criar cartões:");
+        System.out.println("----------------------------------------------------");
+
+        cartaoService.criarCartao(cris, TipoCartao.INFANTIL);
+        cartaoService.criarCartao(cris, TipoCartao.IDOSO);
+        cartaoService.criarCartao(cris, TipoCartao.ESTUDANTE);
+        cartaoService.criarCartao(cris, TipoCartao.COMUM);
+
+        System.out.println("----------------------------------------------------");
+
+        cartaoService.listarCartoesUsuario(cris);
+
     }
 }
