@@ -54,10 +54,12 @@ public class Main {
         System.out.println("\nTestes de criar cartões:");
         System.out.println("----------------------------------------------------");
 
-        cartaoService.criarCartao(cris, TipoCartao.INFANTIL);
-        cartaoService.criarCartao(cris, TipoCartao.IDOSO);
-        cartaoService.criarCartao(cris, TipoCartao.ESTUDANTE);
-        cartaoService.criarCartao(cris, TipoCartao.COMUM);
+        cartaoService.criarCartao(cris, "infantil");
+        cartaoService.criarCartao(cris, "comum");
+        cartaoService.criarCartao(cris, "idoso");
+        cartaoService.criarCartao(cris, "Estudante");
+        cartaoService.criarCartao(cris, "EstuDante");
+        cartaoService.criarCartao(cris, "livre acesso");
 
         System.out.println("----------------------------------------------------");
 

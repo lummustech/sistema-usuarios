@@ -8,13 +8,13 @@ public class Cartao {
     // nomeCartao (String), numeroCartao (String), usuario (Usuario) e tipoCartao
     // (TipoCartao), com construtor e getters/setters.
 
-    private long id;
+    private Long id;
     private String nomeCartao;
     private String numeroCartao;
     private Usuario usuario;
     private TipoCartao tipoCartao;
 
-    public Cartao(long id, String nomeCartao, String numeroCartao, Usuario usuario, TipoCartao tipoCartao) {
+    public Cartao(Long id, String nomeCartao, String numeroCartao, Usuario usuario, TipoCartao tipoCartao) {
         this.id = id;
         this.nomeCartao = nomeCartao;
         this.numeroCartao = numeroCartao;
