@@ -1,13 +1,12 @@
 package org.sistema.services;
 
-import org.sistema.model.Cartao;
-import org.sistema.model.TipoCartao;
-import org.sistema.model.TipoUsuario;
-import org.sistema.model.Usuario;
-
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static org.sistema.model.TipoUsuario.*;
+import org.sistema.model.Cartao;
+import org.sistema.model.TipoCartao;
+import org.sistema.model.Usuario;
 
 public class CartaoService {
 
@@ -19,6 +18,15 @@ public class CartaoService {
         Long id = ThreadLocalRandom.current().nextLong(1, 10000);
         Long numeroCartao = ThreadLocalRandom.current().nextLong(1, 1000000000);
         String numeroCartaoTexto = String.valueOf(numeroCartao);
+
+        ValidaCartao validador = validadores.get(TipoCartao.buscarTipoCartao(tipoCartao));
+        if (validador != null) {
+            String erro = validador.validar(usuario);
+            if (erro != null) {
+                System.out.println(erro);
+                return;
+            }
+        }
 
         if (TipoCartao.buscarTipoCartao(tipoCartao) == TipoCartao.INFANTIL){
 
@@ -58,6 +66,15 @@ public class CartaoService {
         }
         System.out.println();
     }
+    private final Map<TipoCartao, ValidaCartao> validadores = new HashMap<>();
+
+    public CartaoService() {
+        validadores.put(TipoCartao.ESTUDANTE, new CartaoEstudante());
+    }
+
+
+       
+    
 
 
 }
