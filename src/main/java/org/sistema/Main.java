@@ -1,6 +1,5 @@
 package org.sistema;
 
-import org.sistema.model.TipoCartao;
 import org.sistema.model.Usuario;
 import org.sistema.services.CartaoService;
 import org.sistema.services.UsuarioService;
@@ -65,5 +64,19 @@ public class Main {
 
         cartaoService.listarCartoesUsuario(cris);
 
+        System.out.println("----------------------------------------------------");
+
+        Usuario estudanteApto = new Usuario("Bia", 16, "11111111111");
+        Usuario estudanteJovem = new Usuario("Leo", 13, "22222222222");
+
+        cartaoService.criarCartao(estudanteApto, "estudante");    
+        cartaoService.criarCartao(estudanteApto, "estudante");    
+        cartaoService.criarCartao(estudanteJovem, "estudante");   
+        cartaoService.criarCartao(cris, "estudante");
+
+        
+
     }
+    
+    
 }
