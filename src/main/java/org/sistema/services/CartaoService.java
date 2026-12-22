@@ -70,6 +70,7 @@ public class CartaoService {
 
     public CartaoService() {
         validadores.put(TipoCartao.ESTUDANTE, new CartaoEstudante());
+        validadores.put(TipoCartao.INFANTIL, new CartaoInfantil());
     }
 
 
