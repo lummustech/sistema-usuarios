@@ -1,0 +1,16 @@
+[33m720424e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/DEV-001[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #12 from lummustech/feature/DEV-006
+[33mf5da403[m[33m ([m[1;31morigin/feature/DEV-006[m[33m)[m DEV-006: implementa validação de CPF duplicado e idade mínima
+[33m5e2d7d5[m Merge pull request #11 from lummustech/feature/DEV-004
+[33m0ee28e4[m[33m ([m[1;31morigin/feature/DEV-004[m[33m)[m DEV-004: validação de nome, idade e CPF no cadastro
+[33m6bbd531[m[33m ([m[1;31morigin/feature/DEV-005[m[33m)[m Merge pull request #10 from lummustech/novas-task
+[33m646c5c0[m ajustes readme
+[33m4598d1b[m Merge pull request #9 from lummustech/novas-task
+[33m7ad3000[m novas tarefas
+[33m40a6f5d[m Merge pull request #8 from lummustech/feature/DEV-003
+[33mb4fc2ea[m[33m ([m[1;31morigin/feature/DEV-003[m[33m)[m DEV-003: filtro de maiores de idade
+[33m70f11df[m Merge pull request #7 from lummustech/feature/DEV-002
+[33mc616cb8[m[33m ([m[1;31morigin/feature/DEV-002[m[33m)[m DEV-002: cadastro de usuário
+[33m0ad1315[m Merge pull request #6 from lummustech/branch-temp
+[33m304f601[m ajustes no README
+[33md823bbe[m Adiciona .gitignore e remove arquivos da IDE e build do versionamento
+[33mf4ec23d[m[33m ([m[1;32mmain[m[33m)[m Merge pull request #5 from lummustech/feature/DEV-001
