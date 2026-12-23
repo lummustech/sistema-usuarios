@@ -57,7 +57,7 @@ public class Usuario {
             this.tipoUsuario = TipoUsuario.CRIANCA;
         } else if (idade < 18) {
             this.tipoUsuario = TipoUsuario.ADOLESCENTE;
-        } else if (idade < 60) {
+        } else if (idade < 65) {
             this.tipoUsuario = TipoUsuario.ADULTO;
         } else {
             this.tipoUsuario = TipoUsuario.IDOSO;
