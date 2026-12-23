@@ -149,7 +149,6 @@ Depende da **Tarefa 9** já estar mesclada na `main`.
 - A definição de gratuidade deve ser feita em um método: se o tipo for gratuito, o atributo `gratuidade` deve ser `true` para aquele cartão.
 - Incluir os novos tipos no método `criarCartao` do `CartaoService`, seguindo o padrão dos outros tipos.
 - Não criar nenhuma classe nova de cartão.
-- Em `Main.java`, criar cartões gratuitos e não gratuitos e exibir no console se cada um possui gratuidade.
 
 ### Tarefa 11 — `feature/DEV-011`: `PasseLivreRMR` (André)
 
