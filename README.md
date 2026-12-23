@@ -44,8 +44,11 @@ Cada pessoa fica responsável por **uma tarefa**, desenvolvida na sua própria b
 | David       | `feature/DEV-007` | Estrutura do cartão de transporte público     |
 | André       | `feature/DEV-008` | Interface `ValidaCartao` e `CartaoEstudante`  |
 | Chris       | `feature/DEV-009` | `CartaoInfantil`                              |
+| David       | `feature/DEV-010` | Gratuidade do cartão                          |
+| André       | `feature/DEV-011` | `PasseLivreRMR`                               |
+| Chris       | `feature/DEV-012` | `CartaoIdoso`                                 |
 
-**As tarefas têm dependência entre si** — a etapa seguinte precisa da anterior já mesclada na `main`. Siga a ordem: DEV-001 → DEV-002 → DEV-003 → DEV-004 → DEV-005 → DEV-006 → DEV-007 → DEV-008 → DEV-009. Antes de começar, confirme que as tarefas anteriores já foram mescladas na `main` e atualize sua branch (veja [Atualizando sua branch](#atualizando-sua-branch-com-a-main)).
+**As tarefas têm dependência entre si** — a etapa seguinte precisa da anterior já mesclada na `main`. Siga a ordem: DEV-001 → DEV-002 → DEV-003 → DEV-004 → DEV-005 → DEV-006 → DEV-007 → DEV-008 → DEV-009 → DEV-010 → DEV-011 / DEV-012 (as duas últimas podem ser feitas ao mesmo tempo, depois que a DEV-010 estiver na `main`). Antes de começar, confirme que as tarefas anteriores já foram mescladas na `main` e atualize sua branch (veja [Atualizando sua branch](#atualizando-sua-branch-com-a-main)).
 
 ### Tarefa 1 — `feature/DEV-001`: Modelagem da classe `Usuario` (Chris)
 
@@ -104,7 +107,7 @@ Depende da **Tarefa 6** já estar mesclada na `main`.
 - Criar os enums `TipoCartao` (`ESTUDANTE`, `IDOSO`, `COMUM`, `INFANTIL`) e `TipoUsuario` (`IDOSO`, `ADULTO`, `ADOLESCENTE`, `CRIANCA`) no package `model`.
 - Criar a classe `Cartao` no package `model` com os atributos privados: `id` (`Long`), `nomeCartao` (`String`), `numeroCartao` (`String`), `usuario` (`Usuario`) e `tipoCartao` (`TipoCartao`), com construtor e getters/setters.
 - Atualizar `Usuario` adicionando:
-  - o atributo `tipoUsuario` (`TipoUsuario`), definido a partir da idade (ex.: menos de 12 = `CRIANCA`, 12 a 17 = `ADOLESCENTE`, 18 a 59 = `ADULTO`, 60 ou mais = `IDOSO`), recalculado quando a idade mudar;
+  - o atributo `tipoUsuario` (`TipoUsuario`), definido a partir da idade (ex.: menos de 12 = `CRIANCA`, 12 a 17 = `ADOLESCENTE`, 18 a 64 = `ADULTO`, 65 ou mais = `IDOSO`), recalculado quando a idade mudar;
   - a lista de cartões (`List<Cartao>`), iniciada vazia — relação de **1 usuário para N cartões**;
   - um método `adicionarCartao(Cartao)` que adiciona o cartão à lista e define o usuário no cartão (mantendo os dois lados em sincronia).
 - O usuário **não é obrigado** a ter cartão: ele pode ser cadastrado sem nenhum e criar o cartão depois.
@@ -135,6 +138,41 @@ Depende da **Tarefa 8** já estar mesclada na `main` (precisa da interface `Vali
 - Se passar nas três, o usuário está apto. Caso contrário, devolver uma mensagem especificando qual foi o problema.
 - Registrar o `CartaoInfantil` no `CartaoService` para o tipo `INFANTIL`.
 - Em `Main.java`, testar a criação de cartão `INFANTIL` com uma criança apta e com usuários que quebrem cada regra, exibindo as mensagens no console.
+
+### Tarefa 10 — `feature/DEV-010`: Gratuidade do cartão (David)
+
+Depende da **Tarefa 9** já estar mesclada na `main`.
+
+- Adicionar na classe `Cartao` o atributo `gratuidade` (`Boolean`), que indica se aquele tipo de cartão é gratuito ou não.
+- Os cartões com gratuidade são: `IDOSO`, `LIVRE_ACESSO`, `PASSE_LIVRE_RMR` e `PASSE_LIVRE_PCR`.
+- Criar no enum `TipoCartao` os tipos que ainda não existem (`LIVRE_ACESSO`, `PASSE_LIVRE_RMR` e `PASSE_LIVRE_PCR`).
+- A definição de gratuidade deve ser feita em um método: se o tipo for gratuito, o atributo `gratuidade` deve ser `true` para aquele cartão.
+- Incluir os novos tipos no método `criarCartao` do `CartaoService`, seguindo o padrão dos outros tipos.
+- Não criar nenhuma classe nova de cartão.
+- Em `Main.java`, criar cartões gratuitos e não gratuitos e exibir no console se cada um possui gratuidade.
+
+### Tarefa 11 — `feature/DEV-011`: `PasseLivreRMR` (André)
+
+Depende da **Tarefa 10** já estar mesclada na `main` (precisa do tipo `PASSE_LIVRE_RMR` e do atributo `gratuidade`).
+
+- Adicionar na classe `Usuario` o atributo `instituicaoEnsino` (`String`), com getter e setter.
+- Criar a classe de serviço `PasseLivreRMR` no package `services`, implementando `ValidaCartao`. No método `validar`, aplicar as regras:
+  - o usuário deve estar vinculado a alguma instituição de ensino;
+  - o usuário não pode ter mais de **um cartão com gratuidade**.
+- Se não passar em alguma regra, devolver uma mensagem especificando qual foi o problema.
+- Registrar o `PasseLivreRMR` no `CartaoService` para o tipo `PASSE_LIVRE_RMR`.
+- Em `Main.java`, testar a criação do cartão com um usuário apto e com usuários que quebrem cada regra, exibindo as mensagens no console.
+
+### Tarefa 12 — `feature/DEV-012`: `CartaoIdoso` (Chris)
+
+Depende da **Tarefa 10** já estar mesclada na `main` (precisa do atributo `gratuidade`).
+
+- Criar a classe de serviço `CartaoIdoso` no package `services`, implementando `ValidaCartao`. No método `validar`, aplicar as regras:
+  - o usuário deve ter **65 anos ou mais**;
+  - o usuário não pode ter mais de **um cartão com gratuidade**.
+- Se não passar em alguma regra, devolver uma mensagem especificando qual foi o problema.
+- Registrar o `CartaoIdoso` no `CartaoService` para o tipo `IDOSO`.
+- Em `Main.java`, testar a criação do cartão com um usuário apto e com usuários que quebrem cada regra, exibindo as mensagens no console.
 
 ## Git e GitHub
 
