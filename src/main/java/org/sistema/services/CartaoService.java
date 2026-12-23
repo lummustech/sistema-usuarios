@@ -14,6 +14,8 @@ public class CartaoService {
     // que gera o id do cartão (um contador em memória), vincula o cartão ao usuário e
     // devolve uma mensagem de sucesso (mesmo padrão de retorno em String do UsuarioService).
 
+    private final Map<TipoCartao, ValidaCartao> validadores = new HashMap<>();
+
     public void criarCartao(Usuario usuario, String tipoCartao) {
         Long id = ThreadLocalRandom.current().nextLong(1, 10000);
         Long numeroCartao = ThreadLocalRandom.current().nextLong(1, 1000000000);
@@ -66,16 +68,10 @@ public class CartaoService {
         }
         System.out.println();
     }
-    private final Map<TipoCartao, ValidaCartao> validadores = new HashMap<>();
 
     public CartaoService() {
         validadores.put(TipoCartao.ESTUDANTE, new CartaoEstudante());
         validadores.put(TipoCartao.INFANTIL, new CartaoInfantil());
     }
-
-
-       
-    
-
 
 }

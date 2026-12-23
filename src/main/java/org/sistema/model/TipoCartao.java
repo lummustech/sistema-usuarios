@@ -6,27 +6,23 @@ public enum TipoCartao {
     COMUM("Comum"),
     INFANTIL("Infantil");
 
-
     private final String tipoCartao;
 
     TipoCartao(String tipoCartao){
         this.tipoCartao = tipoCartao;
-
     }
 
     public String getTipoCartao() {
         return tipoCartao;
     }
 
-
     public static TipoCartao buscarTipoCartao(String texto){
-        for(TipoCartao tipoc: values()){
+        for (TipoCartao tipoc: values()) {
             if(tipoc.tipoCartao.equalsIgnoreCase(texto)){
                 return tipoc;
             }
         }
         return null;
     }
-
 
 }
